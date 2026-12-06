@@ -118,3 +118,56 @@ target_include_directories(
 target_link_libraries(
     genesis_wind_tunnel PRIVATE CUDA::cudart
 )
+
+add_executable(simulation_config_test
+    tests/simulation_config_test.cpp
+)
+
+target_include_directories(
+    simulation_config_test PRIVATE include
+)
+
+add_test(
+    NAME simulation_config_test
+    COMMAND simulation_config_test
+)
+
+add_executable(cli_test
+    tests/cli_test.cpp
+)
+
+target_include_directories(
+    cli_test PRIVATE include
+)
+
+add_test(
+    NAME cli_test
+    COMMAND cli_test
+)
+
+add_executable(genesis_cfd
+    src/physics/runtime_solver.cu
+)
+
+target_include_directories(
+    genesis_cfd PRIVATE include
+)
+
+target_link_libraries(
+    genesis_cfd PRIVATE CUDA::cudart
+)
+
+add_test(
+    NAME cfd_cli_help
+    COMMAND genesis_cfd --help
+)
+
+add_test(
+    NAME cfd_invalid_configuration
+    COMMAND genesis_cfd --re 0
+)
+
+set_tests_properties(
+    cfd_invalid_configuration
+    PROPERTIES WILL_FAIL TRUE
+)
