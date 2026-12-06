@@ -13,3 +13,6 @@ output/*
 !output/.gitkeep
 .vscode/
 .idea/
+
+# Windows download metadata
+*:Zone.Identifier
