@@ -80,7 +80,7 @@ __global__ void initialize(float* state)
         const double perturbation =
             3.0 * cu + 4.5 * cu * cu - 1.5 * uu;
 
-        if constexpr (MODE == 2) {
+        if constexpr (MODE >= 2) {
             state[q * N + id] =
                 static_cast<float>(
                     W64[q] *
@@ -129,7 +129,7 @@ __global__ void advance(
     }
 
     const float rho =
-        MODE == 2 ? 1.0f + density : density;
+        MODE >= 2 ? 1.0f + density : density;
 
     const float ux = mx / rho;
     const float uy = my / rho;
@@ -155,12 +155,22 @@ __global__ void advance(
                     - 1.5f * uu
                 )
             );
-        } else {
+        } else if constexpr (MODE == 2) {
             feq = W32[q] * (
                 density + rho * (
                     3.0f * cu
                     + 4.5f * cu * cu
                     - 1.5f * uu
+                )
+            );
+        } else {
+            feq = static_cast<float>(
+                W64[q] * (
+                    density + rho * (
+                        3.0f * cu
+                        + 4.5f * cu * cu
+                        - 1.5f * uu
+                    )
                 )
             );
         }
@@ -198,7 +208,7 @@ Totals measure(
 
     Totals totals;
 
-    if constexpr (MODE == 2)
+    if constexpr (MODE >= 2)
         totals.mass = static_cast<double>(N);
 
     for (int q = 0; q < Q; ++q) {
@@ -325,6 +335,7 @@ int main()
         run<0>("conventional_fp32", csv);
         run<1>("mixed_weights_fp64", csv);
         run<2>("zero_centered_fp32", csv);
+        run<3>("zero_centered_mixed", csv);
 
         csv.flush();
 
