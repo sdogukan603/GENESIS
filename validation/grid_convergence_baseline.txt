@@ -1,0 +1,43 @@
+===== GENESIS GRID CONVERGENCE =====
+
+--- Coarse ---
+Chord: 128
+Samples: 201
+Mean Cd: 0.124897429
+Mean Cl: 0.000173261
+Cd STD: 0.000085219
+Cl RMS: 0.000190544
+Cd temporal drift: 0.086299%
+[PASS] Lift symmetry
+
+--- Medium ---
+Chord: 256
+Samples: 201
+Mean Cd: 0.123723120
+Mean Cl: 0.000018807
+Cd STD: 0.000100225
+Cl RMS: 0.000066230
+Cd temporal drift: 0.147205%
+[PASS] Lift symmetry
+
+--- Fine ---
+Chord: 512
+Samples: 201
+Mean Cd: 0.122630200
+Mean Cl: 0.000008465
+Cd STD: 0.000134412
+Cl RMS: 0.000092567
+Cd temporal drift: 0.250554%
+[PASS] Lift symmetry
+
+===== SPATIAL CONVERGENCE =====
+Coarse-medium: 0.940219%
+Medium-fine: 0.883360%
+Observed order: 0.103624
+Richardson Cd: 0.107954045
+Indicative fine GCI: 14.959768%
+[WARN] Very low observed convergence order
+[INFO] Asymptotic convergence not established
+
+[INFO] External physical validation required
+[INFO] Relaxation time varies across grids
