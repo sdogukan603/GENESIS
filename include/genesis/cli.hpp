@@ -51,7 +51,10 @@ inline void print_help()
         "  --field-interval    VTK output interval\n"
         "  --thermal-interval  Thermal check interval\n"
         "  --output            Output directory\n"
-        "  --help              Show help\n";
+        "  --checkpoint-interval  Checkpoint frequency\n"
+        "  --checkpoint-file      Checkpoint destination\n"
+        "  --resume               Restore checkpoint\n"
+        "  --help                 Show help\n";
 }
 
 inline SimulationConfig parse_cli(
@@ -90,6 +93,12 @@ inline SimulationConfig parse_cli(
             config.field_interval = parse_int(value);
         else if (key == "--thermal-interval")
             config.thermal_interval = parse_int(value);
+        else if (key == "--checkpoint-interval")
+            config.checkpoint_interval = parse_int(value);
+        else if (key == "--checkpoint-file")
+            config.checkpoint_file = value;
+        else if (key == "--resume")
+            config.resume_file = value;
         else if (key == "--output")
             config.output_directory = value;
         else

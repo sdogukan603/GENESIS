@@ -22,6 +22,11 @@ struct SimulationConfig {
     int field_interval = 10000;
     int thermal_interval = 100;
 
+    int checkpoint_interval = 0;
+
+    std::string checkpoint_file;
+    std::string resume_file;
+
     std::string output_directory =
         "output/wind_tunnel";
 
@@ -113,6 +118,17 @@ struct SimulationConfig {
             thermal_interval <= 0)
             throw std::invalid_argument(
                 "Invalid simulation intervals"
+            );
+
+        if (checkpoint_interval < 0)
+            throw std::invalid_argument(
+                "Invalid checkpoint interval"
+            );
+
+        if (checkpoint_interval > 0 &&
+            checkpoint_file.empty())
+            throw std::invalid_argument(
+                "Checkpoint file required"
             );
 
         if (output_directory.empty())

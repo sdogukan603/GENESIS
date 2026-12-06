@@ -1,0 +1,20 @@
+===== GENESIS RESTART VALIDATION =====
+Reference SHA256: e2cc77036250d90ddbda9430578c9147a352ec997da801a8a191df5b47f606f5
+Resumed SHA256:   e2cc77036250d90ddbda9430578c9147a352ec997da801a8a191df5b47f606f5
+[PASS] Completed iteration
+Population count: 1179648
+Max absolute error: 0.0
+Population RMSE: 0.0
+Different population bits: 0
+[PASS] Bitwise identical simulation state
+
+--- forces.csv ---
+fx max error: 5.8480000000e-07
+fy max error: 6.4373016322e-06
+cd max error: 5.0820000000e-06
+cl max error: 5.5879354082e-05
+Traceback (most recent call last):
+  File "/home/doguk/projects/genesis/scripts/validate_restart.py", line 93, in <module>
+    assert np.max(error) <= tolerance, name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: cl

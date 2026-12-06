@@ -1,5 +1,6 @@
 #include "genesis/device_buffer.hpp"
 #include "genesis/cli.hpp"
+#include "genesis/checkpoint.hpp"
 #include "genesis/device_config.hpp"
 #include "genesis/airfoil.hpp"
 #include "genesis/thermal_guard.hpp"
@@ -458,11 +459,30 @@ int main(int argc, char** argv)
             cudaMemcpyHostToDevice
         ));
 
-        initialize<<<GRID, BLOCK>>>(
-            a.data(), solid.data(), cfg
-        );
+        int completed_step = 0;
 
-        GENESIS_CUDA_CHECK(cudaGetLastError());
+        if (!config.resume_file.empty()) {
+            const auto restored =
+                load_checkpoint(config.resume_file, config);
+
+            a.upload(
+                restored.populations.data(),
+                restored.populations.size()
+            );
+
+            completed_step =
+                static_cast<int>(restored.completed_step);
+
+            std::cout << "[RESTART] Restored step: "
+                      << completed_step << std::endl;
+        } else {
+            initialize<<<GRID, BLOCK>>>(
+                a.data(), solid.data(), cfg
+            );
+
+            GENESIS_CUDA_CHECK(cudaGetLastError());
+        }
+
         GENESIS_CUDA_CHECK(cudaDeviceSynchronize());
 
         solid.download(host_solid.data(), cfg.cells);
@@ -482,6 +502,16 @@ int main(int argc, char** argv)
 
         float* current = a.data();
         float* next = b.data();
+
+        if (!config.resume_file.empty() &&
+            (std::filesystem::exists(
+                config.output_directory + "/probe.csv") ||
+             std::filesystem::exists(
+                config.output_directory + "/forces.csv"))) {
+            throw std::runtime_error(
+                "Restart requires a fresh output directory"
+            );
+        }
 
         std::ofstream probe(config.output_directory + "/probe.csv");
 
@@ -513,7 +543,46 @@ int main(int argc, char** argv)
 
         thermal_guard();
 
-        for (int step = 1; step <= STEPS; ++step) {
+        const int initial_step = completed_step;
+
+        auto persist_checkpoint = [&](int step) {
+            CheckpointState state;
+
+            state.completed_step =
+                static_cast<std::uint32_t>(step);
+
+            state.populations.resize(
+                static_cast<std::size_t>(cfg.cells) * Q
+            );
+
+            GENESIS_CUDA_CHECK(cudaMemcpy(
+                state.populations.data(),
+                current,
+                state.populations.size() * sizeof(float),
+                cudaMemcpyDeviceToHost
+            ));
+
+            probe.flush();
+            force_file.flush();
+
+            if (!probe || !force_file)
+                throw std::runtime_error(
+                    "Simulation output flush failed"
+                );
+
+            save_checkpoint(
+                config.checkpoint_file,
+                config,
+                state
+            );
+
+            std::cout << "[CHECKPOINT] Saved step: "
+                      << step << std::endl;
+        };
+
+        for (int step = completed_step;
+             step < STEPS;) {
+            ++step;
 
 
             if (step % config.sample_interval == 0) {
@@ -576,14 +645,9 @@ int main(int argc, char** argv)
             GENESIS_CUDA_CHECK(cudaGetLastError());
 
             std::swap(current, next);
+            completed_step = step;
 
-            if (step % config.thermal_interval == 0) {
-                GENESIS_CUDA_CHECK(
-                    cudaDeviceSynchronize()
-                );
 
-                thermal_guard();
-            }
 
             if (step % config.sample_interval == 0) {
                 const int PROBE_X = cfg.nx / 4
@@ -689,6 +753,16 @@ int main(int argc, char** argv)
                     );
                 }
             }
+            if (config.checkpoint_interval > 0 &&
+                (step % config.checkpoint_interval == 0 ||
+                 step == STEPS)) {
+                persist_checkpoint(step);
+            }
+
+            if (step % config.thermal_interval == 0) {
+                GENESIS_CUDA_CHECK(cudaDeviceSynchronize());
+                thermal_guard();
+            }
         }
 
         GENESIS_CUDA_CHECK(cudaDeviceSynchronize());
@@ -703,7 +777,7 @@ int main(int argc, char** argv)
 
         std::cout << "End-to-end MLUPS: "
                   << static_cast<double>(cfg.cells)
-                     * STEPS / seconds / 1e6
+                     * (completed_step - initial_step) / seconds / 1e6
                   << '\n';
 
         std::cout << "Output: "
