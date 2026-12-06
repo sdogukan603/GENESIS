@@ -171,3 +171,16 @@ set_tests_properties(
     cfd_invalid_configuration
     PROPERTIES WILL_FAIL TRUE
 )
+
+add_executable(checkpoint_test
+    tests/checkpoint_test.cpp
+)
+
+target_include_directories(
+    checkpoint_test PRIVATE include
+)
+
+add_test(
+    NAME checkpoint_test
+    COMMAND checkpoint_test
+)
