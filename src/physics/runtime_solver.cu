@@ -1,6 +1,7 @@
 #include "genesis/device_buffer.hpp"
 #include "genesis/cli.hpp"
 #include "genesis/checkpoint.hpp"
+#include "genesis/mass_diagnostics.cuh"
 #include "genesis/device_config.hpp"
 #include "genesis/airfoil.hpp"
 #include "genesis/thermal_guard.hpp"
@@ -603,6 +604,65 @@ int main(int argc, char** argv)
 
         DeviceBuffer<double> force(2);
 
+        constexpr int MASS_BLOCK =
+            genesis::diagnostics::MASS_BLOCK;
+
+        const int mass_grid =
+            (cfg.cells + MASS_BLOCK - 1) / MASS_BLOCK;
+
+        DeviceBuffer<double> mass_partial(mass_grid);
+        DeviceBuffer<double> mass_result(1);
+
+        auto measure_mass = [&](const float* state) {
+            genesis::diagnostics::calculate_mass
+                <<<mass_grid, MASS_BLOCK>>>(
+                    state,
+                    solid.data(),
+                    mass_partial.data(),
+                    cfg
+                );
+
+            GENESIS_CUDA_CHECK(cudaGetLastError());
+
+            genesis::diagnostics::reduce_mass
+                <<<1, MASS_BLOCK>>>(
+                    mass_partial.data(),
+                    mass_result.data(),
+                    mass_grid
+                );
+
+            GENESIS_CUDA_CHECK(cudaGetLastError());
+
+            double result = 0.0;
+            mass_result.download(&result, 1);
+
+            if (!std::isfinite(result) || result <= 0.0) {
+                throw std::runtime_error(
+                    "Invalid total fluid mass"
+                );
+            }
+
+            return result;
+        };
+
+        std::ofstream mass_file(
+            config.output_directory + "/mass_budget.csv"
+        );
+
+        if (!mass_file) {
+            throw std::runtime_error(
+                "Cannot open mass diagnostics file"
+            );
+        }
+
+        mass_file << std::setprecision(17);
+
+        mass_file
+            << "step,mass_before,mass_after_collision,"
+            << "mass_after_boundary,stream_collision_delta,"
+            << "boundary_delta,total_delta\n";
+
+
         std::ofstream force_file(
             config.output_directory + "/forces.csv"
         );
@@ -712,17 +772,64 @@ int main(int argc, char** argv)
                 }
             }
 
+            const bool diagnose_mass =
+                step % 1000 == 0;
+
+            double mass_before = 0.0;
+            double mass_after_collision = 0.0;
+
+            if (diagnose_mass) {
+                mass_before = measure_mass(current);
+            }
+
             collide_stream<<<GRID, BLOCK>>>(
                 current, next, solid.data(), cfg
             );
 
             GENESIS_CUDA_CHECK(cudaGetLastError());
 
+            if (diagnose_mass) {
+                mass_after_collision = measure_mass(next);
+            }
+
             apply_boundaries<<<
                 (cfg.ny + BLOCK - 1) / BLOCK, BLOCK
             >>>(next, cfg);
 
             GENESIS_CUDA_CHECK(cudaGetLastError());
+
+            if (diagnose_mass) {
+                const double mass_after_boundary =
+                    measure_mass(next);
+
+                const double stream_collision_delta =
+                    mass_after_collision - mass_before;
+
+                const double boundary_delta =
+                    mass_after_boundary - mass_after_collision;
+
+                const double total_delta =
+                    mass_after_boundary - mass_before;
+
+                mass_file
+                    << step << ','
+                    << mass_before << ','
+                    << mass_after_collision << ','
+                    << mass_after_boundary << ','
+                    << stream_collision_delta << ','
+                    << boundary_delta << ','
+                    << total_delta << '\n';
+
+                std::cout
+                    << "[MASS] Step: " << step
+                    << " | Stream/Collision: "
+                    << stream_collision_delta
+                    << " | Boundary: "
+                    << boundary_delta
+                    << " | Total: "
+                    << total_delta
+                    << std::endl;
+            }
 
             std::swap(current, next);
             completed_step = step;
