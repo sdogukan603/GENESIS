@@ -118,6 +118,53 @@ __global__ void advance(
         f[q] = input[q * N + sy * NX + sx];
     }
 
+    if constexpr (MODE == 4) {
+        double density = 0.0;
+        double mx = 0.0;
+        double my = 0.0;
+
+        for (int q = 0; q < Q; ++q) {
+            const double value =
+                static_cast<double>(f[q]);
+
+            density += value;
+            mx += value * CX[q];
+            my += value * CY[q];
+        }
+
+        const double rho = 1.0 + density;
+
+        const double ux = mx / rho;
+        const double uy = my / rho;
+        const double uu = ux * ux + uy * uy;
+
+        for (int q = 0; q < Q; ++q) {
+            const double cu =
+                CX[q] * ux + CY[q] * uy;
+
+            const double geq =
+                W64[q] * (
+                    density + rho * (
+                        3.0 * cu
+                        + 4.5 * cu * cu
+                        - 1.5 * uu
+                    )
+                );
+
+            const double value =
+                static_cast<double>(f[q]);
+
+            const double post =
+                value - static_cast<double>(OMEGA)
+                      * (value - geq);
+
+            output[q * N + id] =
+                static_cast<float>(post);
+        }
+
+        return;
+    }
+
     float density = 0.0f;
     float mx = 0.0f;
     float my = 0.0f;
@@ -336,6 +383,7 @@ int main()
         run<1>("mixed_weights_fp64", csv);
         run<2>("zero_centered_fp32", csv);
         run<3>("zero_centered_mixed", csv);
+        run<4>("zero_centered_fp64_compute", csv);
 
         csv.flush();
 
