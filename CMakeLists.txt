@@ -82,3 +82,27 @@ target_include_directories(
 target_link_libraries(
     genesis_lbm PRIVATE CUDA::cudart
 )
+
+add_executable(genesis_lbm_validation
+    src/physics/lbm_validation.cu
+)
+
+target_include_directories(
+    genesis_lbm_validation PRIVATE include
+)
+
+target_link_libraries(
+    genesis_lbm_validation PRIVATE CUDA::cudart
+)
+
+add_executable(genesis_lbm_forces
+    src/physics/lbm_forces.cu
+)
+
+target_include_directories(
+    genesis_lbm_forces PRIVATE include
+)
+
+target_link_libraries(
+    genesis_lbm_forces PRIVATE CUDA::cudart
+)
