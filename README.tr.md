@@ -161,3 +161,7 @@ Doğukan Şahin · [sdogukan603](https://github.com/sdogukan603)
 Copyright 2026 Doğukan Şahin.
 
 GENESIS, [Apache License 2.0](LICENSE) kapsamında lisanslanmıştır. Ek bildirimler için [NOTICE](NOTICE) dosyasına bakınız.
+
+## Bilimsel Kaynaklar
+
+[Bilimsel ve teknik kaynaklar](docs/tr/REFERENCES.md)

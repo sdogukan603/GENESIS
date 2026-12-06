@@ -259,3 +259,7 @@ GENESIS is licensed under the
 [Apache License, Version 2.0](LICENSE).
 
 See [NOTICE](NOTICE) for additional attribution information.
+
+## Scientific References
+
+[Scientific and technical references](docs/en/REFERENCES.md)
