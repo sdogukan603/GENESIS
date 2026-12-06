@@ -202,3 +202,15 @@ set_tests_properties(
         RUN_SERIAL TRUE
         LABELS "cuda;integration;regression"
 )
+
+add_executable(genesis_precision_lab
+    experiments/lbm_precision.cu
+)
+
+target_include_directories(
+    genesis_precision_lab PRIVATE include
+)
+
+target_link_libraries(
+    genesis_precision_lab PRIVATE CUDA::cudart
+)
