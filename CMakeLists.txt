@@ -106,3 +106,15 @@ target_include_directories(
 target_link_libraries(
     genesis_lbm_forces PRIVATE CUDA::cudart
 )
+
+add_executable(genesis_wind_tunnel
+    src/physics/wind_tunnel.cu
+)
+
+target_include_directories(
+    genesis_wind_tunnel PRIVATE include
+)
+
+target_link_libraries(
+    genesis_wind_tunnel PRIVATE CUDA::cudart
+)
