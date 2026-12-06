@@ -184,3 +184,21 @@ add_test(
     NAME checkpoint_test
     COMMAND checkpoint_test
 )
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+add_test(
+    NAME cfd_restart_integration
+    COMMAND
+        ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/restart_integration_test.py
+        $<TARGET_FILE:genesis_cfd>
+)
+
+set_tests_properties(
+    cfd_restart_integration
+    PROPERTIES
+        TIMEOUT 120
+        RUN_SERIAL TRUE
+        LABELS "cuda;integration;regression"
+)

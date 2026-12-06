@@ -1,0 +1,10 @@
+===== DETERMINISTIC RESTART VALIDATION =====
+Reference: e2cc77036250d90ddbda9430578c9147a352ec997da801a8a191df5b47f606f5
+Resumed:   e2cc77036250d90ddbda9430578c9147a352ec997da801a8a191df5b47f606f5
+[PASS] Bitwise identical checkpoint
+forces.csv: 0 different rows
+[PASS] Byte-identical forces.csv
+probe.csv: 0 different rows
+[PASS] Byte-identical probe.csv
+
+ALL DETERMINISTIC RESTART TESTS PASSED

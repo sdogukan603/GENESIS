@@ -380,42 +380,113 @@ void save_field(
 }
 
 
+
+constexpr int FORCE_BLOCK = 256;
+
 __global__ void calculate_force(
     const float* f,
     const unsigned char* solid,
-    float* force,
+    double* partial,
     DeviceConfig cfg)
 {
-    const int id =
-        blockIdx.x * blockDim.x + threadIdx.x;
+    __shared__ double sx[FORCE_BLOCK];
+    __shared__ double sy[FORCE_BLOCK];
 
-    if (id >= cfg.cells || solid[id]) return;
+    const int tid = threadIdx.x;
+    const int id = blockIdx.x * blockDim.x + tid;
 
-    const int x = id % cfg.nx;
-    const int y = id / cfg.nx;
+    double fx = 0.0;
+    double fy = 0.0;
 
-    float fx = 0.0f;
-    float fy = 0.0f;
+    if (id < cfg.cells && !solid[id]) {
+        const int x = id % cfg.nx;
+        const int y = id / cfg.nx;
 
-    for (int q = 1; q < Q; ++q) {
-        const int sx = x + CX[q];
-        const int sy = (y + CY[q] + cfg.ny) % cfg.ny;
+        for (int q = 1; q < Q; ++q) {
+            const int nx = x + CX[q];
+            const int ny =
+                (y + CY[q] + cfg.ny) % cfg.ny;
 
-        if (sx < 0 || sx >= cfg.nx) continue;
+            if (nx < 0 || nx >= cfg.nx)
+                continue;
 
-        const int neighbor = sy * cfg.nx + sx;
+            const int neighbor =
+                ny * cfg.nx + nx;
 
-        if (solid[neighbor]) {
-            const float momentum =
-                2.0f * f[q * cfg.cells + id];
+            if (solid[neighbor]) {
+                const double momentum =
+                    2.0 * static_cast<double>(
+                        f[q * cfg.cells + id]
+                    );
 
-            fx += momentum * CX[q];
-            fy += momentum * CY[q];
+                fx += momentum * CX[q];
+                fy += momentum * CY[q];
+            }
         }
     }
 
-    if (fx != 0.0f) atomicAdd(&force[0], fx);
-    if (fy != 0.0f) atomicAdd(&force[1], fy);
+    sx[tid] = fx;
+    sy[tid] = fy;
+
+    __syncthreads();
+
+    for (int stride = FORCE_BLOCK / 2;
+         stride > 0;
+         stride /= 2) {
+
+        if (tid < stride) {
+            sx[tid] += sx[tid + stride];
+            sy[tid] += sy[tid + stride];
+        }
+
+        __syncthreads();
+    }
+
+    if (tid == 0) {
+        partial[2 * blockIdx.x] = sx[0];
+        partial[2 * blockIdx.x + 1] = sy[0];
+    }
+}
+
+__global__ void reduce_force(
+    const double* partial,
+    double* force,
+    int blocks)
+{
+    __shared__ double sx[FORCE_BLOCK];
+    __shared__ double sy[FORCE_BLOCK];
+
+    const int tid = threadIdx.x;
+
+    double fx = 0.0;
+    double fy = 0.0;
+
+    for (int i = tid; i < blocks; i += FORCE_BLOCK) {
+        fx += partial[2 * i];
+        fy += partial[2 * i + 1];
+    }
+
+    sx[tid] = fx;
+    sy[tid] = fy;
+
+    __syncthreads();
+
+    for (int stride = FORCE_BLOCK / 2;
+         stride > 0;
+         stride /= 2) {
+
+        if (tid < stride) {
+            sx[tid] += sx[tid + stride];
+            sy[tid] += sy[tid + stride];
+        }
+
+        __syncthreads();
+    }
+
+    if (tid == 0) {
+        force[0] = sx[0];
+        force[1] = sy[0];
+    }
 }
 
 int main(int argc, char** argv)
@@ -523,7 +594,14 @@ int main(int argc, char** argv)
         probe << std::setprecision(9);
 
 
-        DeviceBuffer<float> force(2);
+        const int force_grid =
+            (cfg.cells + FORCE_BLOCK - 1) / FORCE_BLOCK;
+
+        DeviceBuffer<double> force_partial(
+            static_cast<std::size_t>(force_grid) * 2
+        );
+
+        DeviceBuffer<double> force(2);
 
         std::ofstream force_file(
             config.output_directory + "/forces.csv"
@@ -536,10 +614,10 @@ int main(int argc, char** argv)
         }
 
         force_file << "step,fx,fy,cd,cl\n";
-        force_file << std::setprecision(9);
+        force_file << std::setprecision(17);
 
-        const float reference =
-            0.5f * cfg.velocity * cfg.velocity * cfg.chord;
+        const double reference =
+            0.5 * cfg.velocity * cfg.velocity * cfg.chord;
 
         thermal_guard();
 
@@ -586,27 +664,29 @@ int main(int argc, char** argv)
 
 
             if (step % config.sample_interval == 0) {
-                GENESIS_CUDA_CHECK(cudaMemset(
-                    force.data(), 0,
-                    2 * sizeof(float)
-                ));
-
-                calculate_force<<<GRID, BLOCK>>>(
+                calculate_force<<<force_grid, FORCE_BLOCK>>>(
                     current,
                     solid.data(),
-                    force.data(), cfg
+                    force_partial.data(),
+                    cfg
                 );
 
-                GENESIS_CUDA_CHECK(
-                    cudaGetLastError()
+                GENESIS_CUDA_CHECK(cudaGetLastError());
+
+                reduce_force<<<1, FORCE_BLOCK>>>(
+                    force_partial.data(),
+                    force.data(),
+                    force_grid
                 );
 
-                float host_force[2];
+                GENESIS_CUDA_CHECK(cudaGetLastError());
+
+                double host_force[2];
 
                 force.download(host_force, 2);
 
-                const float fx = host_force[0];
-                const float fy = host_force[1];
+                const double fx = host_force[0];
+                const double fy = host_force[1];
 
                 if (!std::isfinite(fx) ||
                     !std::isfinite(fy)) {
@@ -615,8 +695,8 @@ int main(int argc, char** argv)
                     );
                 }
 
-                const float cd = fx / reference;
-                const float cl = fy / reference;
+                const double cd = fx / reference;
+                const double cl = fy / reference;
 
                 force_file << step << ','
                            << fx << ','
