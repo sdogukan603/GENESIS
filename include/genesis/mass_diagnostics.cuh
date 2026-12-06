@@ -84,4 +84,34 @@ __global__ void reduce_mass(
     }
 }
 
+
+__global__ void calculate_residual(
+    const double* residual,
+    double* partial,
+    int cells)
+{
+    __shared__ double shared[MASS_BLOCK];
+
+    const int tid = threadIdx.x;
+    const int id = blockIdx.x * blockDim.x + tid;
+
+    shared[tid] =
+        id < cells ? residual[id] : 0.0;
+
+    __syncthreads();
+
+    for (int stride = MASS_BLOCK / 2;
+         stride > 0;
+         stride /= 2) {
+
+        if (tid < stride)
+            shared[tid] += shared[tid + stride];
+
+        __syncthreads();
+    }
+
+    if (tid == 0)
+        partial[blockIdx.x] = shared[0];
+}
+
 }

@@ -208,7 +208,8 @@ __global__ void collide_stream(
     const float* input,
     float* output,
     const unsigned char* solid,
-    DeviceConfig cfg)
+    DeviceConfig cfg,
+    double* collision_residual)
 {
     const int id =
         blockIdx.x * blockDim.x + threadIdx.x;
@@ -219,6 +220,9 @@ __global__ void collide_stream(
     const int y = id / cfg.nx;
 
     if (solid[id]) {
+        if (collision_residual != nullptr)
+            collision_residual[id] = 0.0;
+
         for (int q = 0; q < Q; ++q) {
             output[q * cfg.cells + id] =
                 input[q * cfg.cells + id];
@@ -259,13 +263,25 @@ __global__ void collide_stream(
     ux /= rho;
     uy /= rho;
 
+    double residual = 0.0;
+
     for (int q = 0; q < Q; ++q) {
         const float feq =
             equilibrium(q, rho, ux, uy);
 
-        output[q * cfg.cells + id] =
+        const float post_collision =
             f[q] - cfg.omega * (f[q] - feq);
+
+        output[q * cfg.cells + id] = post_collision;
+
+        if (collision_residual != nullptr) {
+            residual +=
+                static_cast<double>(post_collision)
+                - static_cast<double>(f[q]);
+        }
     }
+    if (collision_residual != nullptr)
+        collision_residual[id] = residual;
 }
 
 __global__ void apply_boundaries(
@@ -612,6 +628,37 @@ int main(int argc, char** argv)
 
         DeviceBuffer<double> mass_partial(mass_grid);
         DeviceBuffer<double> mass_result(1);
+        DeviceBuffer<double> collision_residual(cfg.cells);
+
+        auto measure_collision_residual = [&]() {
+            genesis::diagnostics::calculate_residual
+                <<<mass_grid, MASS_BLOCK>>>(
+                    collision_residual.data(),
+                    mass_partial.data(),
+                    cfg.cells
+                );
+
+            GENESIS_CUDA_CHECK(cudaGetLastError());
+
+            genesis::diagnostics::reduce_mass
+                <<<1, MASS_BLOCK>>>(
+                    mass_partial.data(),
+                    mass_result.data(),
+                    mass_grid
+                );
+
+            GENESIS_CUDA_CHECK(cudaGetLastError());
+
+            double result = 0.0;
+            mass_result.download(&result, 1);
+
+            if (!std::isfinite(result))
+                throw std::runtime_error(
+                    "Invalid collision residual"
+                );
+
+            return result;
+        };
 
         auto measure_mass = [&](const float* state) {
             genesis::diagnostics::calculate_mass
@@ -660,7 +707,8 @@ int main(int argc, char** argv)
         mass_file
             << "step,mass_before,mass_after_collision,"
             << "mass_after_boundary,stream_collision_delta,"
-            << "boundary_delta,total_delta\n";
+            << "boundary_delta,total_delta,"
+            << "streaming_delta,collision_delta\n";
 
 
         std::ofstream force_file(
@@ -702,8 +750,9 @@ int main(int argc, char** argv)
 
             probe.flush();
             force_file.flush();
+            mass_file.flush();
 
-            if (!probe || !force_file)
+            if (!probe || !force_file || !mass_file)
                 throw std::runtime_error(
                     "Simulation output flush failed"
                 );
@@ -783,7 +832,10 @@ int main(int argc, char** argv)
             }
 
             collide_stream<<<GRID, BLOCK>>>(
-                current, next, solid.data(), cfg
+                current, next, solid.data(), cfg,
+                diagnose_mass
+                    ? collision_residual.data()
+                    : nullptr
             );
 
             GENESIS_CUDA_CHECK(cudaGetLastError());
@@ -811,6 +863,13 @@ int main(int argc, char** argv)
                 const double total_delta =
                     mass_after_boundary - mass_before;
 
+                const double collision_delta =
+                    measure_collision_residual();
+
+                const double streaming_delta =
+                    stream_collision_delta
+                    - collision_delta;
+
                 mass_file
                     << step << ','
                     << mass_before << ','
@@ -818,12 +877,16 @@ int main(int argc, char** argv)
                     << mass_after_boundary << ','
                     << stream_collision_delta << ','
                     << boundary_delta << ','
-                    << total_delta << '\n';
+                    << total_delta << ','
+                    << streaming_delta << ','
+                    << collision_delta << '\n';
 
                 std::cout
                     << "[MASS] Step: " << step
-                    << " | Stream/Collision: "
-                    << stream_collision_delta
+                    << " | Streaming: "
+                    << streaming_delta
+                    << " | Collision: "
+                    << collision_delta
                     << " | Boundary: "
                     << boundary_delta
                     << " | Total: "
