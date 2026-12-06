@@ -118,6 +118,67 @@ __global__ void advance(
         f[q] = input[q * N + sy * NX + sx];
     }
 
+    if constexpr (MODE == 5) {
+        float density = 0.0f;
+        float mx = 0.0f;
+        float my = 0.0f;
+
+        for (int q = 0; q < Q; ++q) {
+            density += f[q];
+            mx += f[q] * CX[q];
+            my += f[q] * CY[q];
+        }
+
+        const float rho = 1.0f + density;
+        const float ux = mx / rho;
+        const float uy = my / rho;
+        const float uu = ux * ux + uy * uy;
+
+        float post[Q];
+
+        float rm = 0.0f;
+        float rx = 0.0f;
+        float ry = 0.0f;
+
+        for (int q = 0; q < Q; ++q) {
+            const float cu =
+                CX[q] * ux + CY[q] * uy;
+
+            const float geq =
+                W32[q] * (
+                    density + rho * (
+                        3.0f * cu
+                        + 4.5f * cu * cu
+                        - 1.5f * uu
+                    )
+                );
+
+            post[q] =
+                f[q] - OMEGA * (f[q] - geq);
+
+            const float residual =
+                f[q] - post[q];
+
+            rm += residual;
+            rx += residual * CX[q];
+            ry += residual * CY[q];
+        }
+
+        // Conservative moment correction.
+        post[0] += rm;
+
+        post[1] += 0.5f * rx;
+        post[3] -= 0.5f * rx;
+
+        post[2] += 0.5f * ry;
+        post[4] -= 0.5f * ry;
+
+        for (int q = 0; q < Q; ++q)
+            output[q * N + id] = post[q];
+
+        return;
+    }
+
     if constexpr (MODE == 4) {
         double density = 0.0;
         double mx = 0.0;
@@ -384,6 +445,7 @@ int main()
         run<2>("zero_centered_fp32", csv);
         run<3>("zero_centered_mixed", csv);
         run<4>("zero_centered_fp64_compute", csv);
+        run<5>("zero_centered_conservative_fp32", csv);
 
         csv.flush();
 
