@@ -1,0 +1,145 @@
+Analytical viscosity: 0.0076799979615305896
+
+===== MODE 4 =====
+Operator: zero_centered_fp64_compute
+Max |dM|  : 3.672605525935e-04
+Max |dPx| : 0.000000000000e+00
+Max |dPy| : 0.000000000000e+00
+Final dPx : +0.000000000000e+00
+Viscosity : 7.686155007936e-03
+Nu error  : 0.080169896%
+Max L2    : 8.014711241285e-04
+Min f     : 2.381944449411e-02
+Physics: PASS
+Conservation: FAIL
+
+===== MODE 5 =====
+Operator: zero_centered_conservative_fp32
+Max |dM|  : 1.801093894755e-04
+Max |dPx| : 2.056242349227e-04
+Max |dPy| : 9.074359695660e-06
+Final dPx : +1.394932320977e-04
+Viscosity : 7.686155658966e-03
+Nu error  : 0.080178373%
+Max L2    : 8.015561522133e-04
+Min f     : 2.381944449411e-02
+Physics: PASS
+Conservation: FAIL
+
+===== MODE 6 =====
+Operator: pairwise_residual_fp32
+Max |dM|  : 1.659832487348e-04
+Max |dPx| : 3.882348459001e-04
+Max |dPy| : 9.523268090561e-06
+Final dPx : -2.129077884092e-04
+Viscosity : 7.686151584760e-03
+Nu error  : 0.080125324%
+Max L2    : 8.015445989788e-04
+Min f     : 2.381944449411e-02
+Physics: PASS
+Conservation: FAIL
+
+===== MODE 7 =====
+Operator: pairwise_full_fp32
+Max |dM|  : 1.180479594041e-04
+Max |dPx| : 1.721419364173e-04
+Max |dPy| : 4.199807335681e-06
+Final dPx : -6.978214040032e-05
+Viscosity : 7.686138354057e-03
+Nu error  : 0.079953049%
+Max L2    : 8.016365144408e-04
+Min f     : 2.381944449411e-02
+Physics: PASS
+Conservation: FAIL
+
+===== MODE 8 =====
+Operator: fp64_residual_single
+Max |dM|  : 7.265486055985e-05
+Max |dPx| : 2.036504429839e-04
+Max |dPy| : 2.165587829950e-06
+Final dPx : -1.817569085176e-04
+Viscosity : 7.686135240908e-03
+Nu error  : 0.079912513%
+Max L2    : 8.015067719183e-04
+Min f     : 2.381944449411e-02
+Physics: PASS
+Conservation: FAIL
+
+===== MODE 9 =====
+Operator: fp64_residual_double
+Max |dM|  : 3.069851663895e-05
+Max |dPx| : 2.445932465207e-04
+Max |dPy| : 3.679332166939e-06
+Final dPx : -2.445932465207e-04
+Viscosity : 7.686136683413e-03
+Nu error  : 0.079931296%
+Max L2    : 8.014335856367e-04
+Min f     : 2.381944449411e-02
+Physics: PASS
+Conservation: FAIL
+
+===== MODE 10 =====
+Operator: adaptive_moment_fp32_storage
+Max |dM|  : 1.094301114790e-05
+Max |dPx| : 5.604513040680e-05
+Max |dPy| : 1.946777047124e-06
+Final dPx : -3.700703481968e-05
+Viscosity : 7.686153580041e-03
+Nu error  : 0.080151304%
+Max L2    : 8.015445562442e-04
+Min f     : 2.381944449411e-02
+Physics: PASS
+Conservation: PASS
+
+===== MODE 9 vs MODE 10 =====
+mass_delta: +64.353290% reduction
+momentum_x_delta: +77.086395% reduction
+momentum_y_delta: +47.088848% reduction
+normalized_l2: -0.013847% reduction
+
+===== MODE 10 HISTORY =====
+Step     0: dM=+0.000000000e+00 dPx=+0.000000000e+00 dPy=+0.000000000e+00
+Step   500: dM=-1.636362867e-06 dPx=-6.562098918e-06 dPy=-2.711731213e-07
+Step  1000: dM=+7.485068636e-07 dPx=-1.560337847e-05 dPy=+5.378460628e-07
+Step  1500: dM=-8.617789717e-07 dPx=-4.244037009e-05 dPy=+1.946777047e-06
+Step  2000: dM=-3.935274435e-07 dPx=-4.980154387e-05 dPy=+2.372344170e-07
+Step  2500: dM=-9.367795428e-07 dPx=-5.553849110e-05 dPy=+8.494134818e-08
+Step  3000: dM=+7.808266673e-07 dPx=-5.604513041e-05 dPy=-3.774530342e-07
+Step  3500: dM=-9.630457498e-08 dPx=-4.232488635e-05 dPy=-1.031736247e-06
+Step  4000: dM=-1.809254172e-06 dPx=-4.127807969e-05 dPy=-4.182538760e-07
+Step  4500: dM=-4.353962140e-06 dPx=-4.079379198e-05 dPy=+4.014700608e-07
+Step  5000: dM=-6.472037057e-06 dPx=-3.420375361e-05 dPy=+7.367416401e-07
+Step  5500: dM=-7.695387467e-06 dPx=-2.591870782e-05 dPy=+5.597839845e-07
+Step  6000: dM=-8.749411791e-06 dPx=-3.428943563e-05 dPy=+1.057360350e-06
+Step  6500: dM=-8.793198504e-06 dPx=-3.287755055e-05 dPy=+1.504668035e-06
+Step  7000: dM=-8.649964002e-06 dPx=-3.616511927e-05 dPy=+1.096175765e-06
+Step  7500: dM=-1.004767546e-05 dPx=-3.916211486e-05 dPy=+8.303486538e-07
+Step  8000: dM=-1.094301115e-05 dPx=-2.626702260e-05 dPy=+8.100905688e-07
+Step  8500: dM=-1.001876080e-05 dPx=-3.958679812e-05 dPy=+1.177390914e-06
+Step  9000: dM=-1.019281626e-05 dPx=-4.334375316e-05 dPy=+1.126652478e-06
+Step  9500: dM=-9.761381079e-06 dPx=-5.011074322e-05 dPy=+1.538050583e-06
+Step 10000: dM=-1.000957855e-05 dPx=-4.203431379e-05 dPy=+1.484571385e-06
+Step 10500: dM=-1.033268927e-05 dPx=-3.965944143e-05 dPy=+1.239667654e-06
+Step 11000: dM=-1.027878898e-05 dPx=-3.871135507e-05 dPy=+1.460072326e-06
+Step 11500: dM=-1.032139699e-05 dPx=-3.928318709e-05 dPy=+1.671146038e-06
+Step 12000: dM=-1.053004235e-05 dPx=-3.700703482e-05 dPy=+1.611875177e-06
+
+===== PILOT REGRESSION =====
+step: maximum difference = 0.000000000000e+00
+amplitude: maximum difference = 0.000000000000e+00
+analytic: maximum difference = 0.000000000000e+00
+normalized_l2: maximum difference = 0.000000000000e+00
+min_population: maximum difference = 0.000000000000e+00
+mass_delta: maximum difference = 0.000000000000e+00
+momentum_x_delta: maximum difference = 0.000000000000e+00
+momentum_y_delta: maximum difference = 0.000000000000e+00
+max_abs_uy: maximum difference = 0.000000000000e+00
+
+===== FINAL ACCEPTANCE =====
+Mode 4: FAIL
+Mode 5: FAIL
+Mode 6: FAIL
+Mode 7: FAIL
+Mode 8: FAIL
+Mode 9: FAIL
+Mode 10: PASS

@@ -1,0 +1,143 @@
+
+===== BASELINE =====
+Mode  4: M=1.750018e-04 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.080168% FAIL
+Mode  5: M=9.601511e-05 Px=2.279150e-04 Py=2.358797e-06 nu_error=0.080147% FAIL
+Mode  6: M=2.471836e-05 Px=4.059821e-05 Py=3.107435e-06 nu_error=0.080175% PASS
+Mode  7: M=9.917551e-05 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.079869% PASS
+Mode  8: M=8.681243e-05 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.079919% PASS
+Mode  9: M=7.378520e-06 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.079871% PASS
+Mode 10: M=8.837087e-07 Px=2.290308e-05 Py=5.954860e-07 nu_error=0.080132% PASS
+
+===== REVERSED =====
+Mode  4: M=1.750018e-04 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.080168% FAIL
+Mode  5: M=9.601441e-05 Px=2.279150e-04 Py=2.358797e-06 nu_error=0.080147% FAIL
+Mode  6: M=5.768880e-05 Px=4.302244e-05 Py=2.992694e-06 nu_error=0.080177% PASS
+Mode  7: M=9.917551e-05 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.079869% PASS
+Mode  8: M=8.681243e-05 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.079919% PASS
+Mode  9: M=7.378520e-06 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.079871% PASS
+Mode 10: M=8.837087e-07 Px=2.290308e-05 Py=5.954860e-07 nu_error=0.080132% PASS
+
+===== HIGH_AMPLITUDE =====
+Mode  4: M=3.672606e-04 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.080170% FAIL
+Mode  5: M=1.801094e-04 Px=2.056242e-04 Py=9.074360e-06 nu_error=0.080178% FAIL
+Mode  6: M=1.659832e-04 Px=3.882348e-04 Py=9.523268e-06 nu_error=0.080125% FAIL
+Mode  7: M=1.180480e-04 Px=1.721419e-04 Py=4.199807e-06 nu_error=0.079953% FAIL
+Mode  8: M=7.265486e-05 Px=2.036504e-04 Py=2.165588e-06 nu_error=0.079913% FAIL
+Mode  9: M=3.069852e-05 Px=2.445932e-04 Py=3.679332e-06 nu_error=0.079931% FAIL
+Mode 10: M=1.094301e-05 Px=5.604513e-05 Py=1.946777e-06 nu_error=0.080151% PASS
+
+===== MEDIUM_TAU =====
+Mode  4: M=9.366327e-05 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.079577% PASS
+Mode  5: M=2.277998e-05 Px=1.138872e-04 Py=1.353171e-06 nu_error=0.079544% FAIL
+Mode  6: M=4.070593e-05 Px=1.186551e-04 Py=5.314890e-06 nu_error=0.079561% FAIL
+Mode  7: M=1.457201e-04 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.079364% FAIL
+Mode  8: M=4.096284e-05 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.079411% PASS
+Mode  9: M=1.170323e-05 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.079371% PASS
+Mode 10: M=8.227362e-07 Px=1.934543e-05 Py=4.056733e-07 nu_error=0.079525% PASS
+
+===== LOW_TAU =====
+Mode  4: M=2.366430e-04 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.080288% FAIL
+Mode  5: M=4.690795e-05 Px=1.403430e-04 Py=2.369448e-06 nu_error=0.080301% FAIL
+Mode  6: M=8.057845e-05 Px=1.693144e-04 Py=7.573435e-06 nu_error=0.080257% FAIL
+Mode  7: M=6.343586e-05 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.079706% PASS
+Mode  8: M=3.014643e-05 Px=1.189355e-04 Py=5.577561e-07 nu_error=0.079700% FAIL
+Mode  9: M=4.362533e-06 Px=7.233210e-05 Py=2.764906e-07 nu_error=0.079691% PASS
+Mode 10: M=9.398937e-07 Px=3.219210e-05 Py=7.115431e-07 nu_error=0.080218% PASS
+
+===== HIGH_TAU =====
+Mode  4: M=1.637565e-04 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.077124% FAIL
+Mode  5: M=4.265166e-06 Px=2.587009e-05 Py=1.045674e-06 nu_error=0.077135% PASS
+Mode  6: M=3.197994e-05 Px=6.604940e-05 Py=1.602704e-06 nu_error=0.077138% PASS
+Mode  7: M=1.823054e-05 Px=1.696032e-05 Py=3.022869e-07 nu_error=0.077086% PASS
+Mode  8: M=5.768760e-05 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.077074% PASS
+Mode  9: M=8.124218e-06 Px=0.000000e+00 Py=0.000000e+00 nu_error=0.077089% PASS
+Mode 10: M=2.498855e-07 Px=8.003524e-06 Py=3.073494e-07 nu_error=0.077128% PASS
+
+===== FINAL ACCEPTANCE =====
+Mode  4: Physics 6/6 | Combined 1/6
+Mode  5: Physics 6/6 | Combined 1/6
+Mode  6: Physics 6/6 | Combined 3/6
+Mode  7: Physics 6/6 | Combined 4/6
+Mode  8: Physics 6/6 | Combined 4/6
+Mode  9: Physics 6/6 | Combined 5/6
+Mode 10: Physics 6/6 | Combined 6/6
+
+===== WORST CASE BY OPERATOR =====
+
+Mode 4
+  mass: 3.672605525935e-04
+  momentum_x: 0.000000000000e+00
+  momentum_y: 0.000000000000e+00
+  viscosity_error: 8.028804028293e-02
+  l2: 8.033655924553e-04
+
+Mode 5
+  mass: 1.801093894755e-04
+  momentum_x: 2.279149946389e-04
+  momentum_y: 9.074359695660e-06
+  viscosity_error: 8.030099486385e-02
+  l2: 8.034098725480e-04
+
+Mode 6
+  mass: 1.659832487348e-04
+  momentum_x: 3.882348459001e-04
+  momentum_y: 9.523268090561e-06
+  viscosity_error: 8.025749310552e-02
+  l2: 8.033465372336e-04
+
+Mode 7
+  mass: 1.457200851291e-04
+  momentum_x: 1.721419364173e-04
+  momentum_y: 4.199807335681e-06
+  viscosity_error: 7.995304890525e-02
+  l2: 8.033774194921e-04
+
+Mode 8
+  mass: 8.681243343744e-05
+  momentum_x: 2.036504429839e-04
+  momentum_y: 2.165587829950e-06
+  viscosity_error: 7.991879643432e-02
+  l2: 8.033758389306e-04
+
+Mode 9
+  mass: 3.069851663895e-05
+  momentum_x: 2.445932465207e-04
+  momentum_y: 3.679332166939e-06
+  viscosity_error: 7.993129572317e-02
+  l2: 8.033556368756e-04
+
+Mode 10
+  mass: 1.094301114790e-05
+  momentum_x: 5.604513040680e-05
+  momentum_y: 1.946777047124e-06
+  viscosity_error: 8.021755063305e-02
+  l2: 8.033759012131e-04
+
+===== SIGN REVERSAL =====
+Mode  4: Px symmetry=0.000000000000e+00 amplitude symmetry=0.000000000000e+00
+Mode  5: Px symmetry=4.558299833661e-04 amplitude symmetry=4.354155924702e-15
+Mode  6: Px symmetry=3.516674036064e-05 amplitude symmetry=1.093813165043e-09
+Mode  7: Px symmetry=0.000000000000e+00 amplitude symmetry=0.000000000000e+00
+Mode  8: Px symmetry=0.000000000000e+00 amplitude symmetry=0.000000000000e+00
+Mode  9: Px symmetry=0.000000000000e+00 amplitude symmetry=0.000000000000e+00
+Mode 10: Px symmetry=4.580616989358e-05 amplitude symmetry=4.034966805122e-15
+
+===== COLLISION PERFORMANCE =====
+Mode  4: median=617.147 MLUPS min=613.149 max=617.230
+Mode  5: median=6064.267 MLUPS min=5414.552 max=7627.219
+Mode  6: median=5031.076 MLUPS min=4977.833 max=7787.783
+Mode  7: median=4894.089 MLUPS min=4799.760 max=6874.259
+Mode  8: median=1732.117 MLUPS min=1731.414 max=1750.511
+Mode  9: median=1157.177 MLUPS min=1074.511 max=1157.973
+Mode 10: median=71.739 MLUPS min=71.734 max=71.803
+
+===== MODE 10 PERFORMANCE COST =====
+Mode 4 / Mode 10: 8.602654x throughput ratio
+Mode 5 / Mode 10: 84.532185x throughput ratio
+Mode 7 / Mode 10: 68.220617x throughput ratio
+Mode 9 / Mode 10: 16.130345x throughput ratio
+
+===== MODE 10 FINAL STATUS =====
+Analytical verification: 6/6
+Combined acceptance: 6/6
+Median throughput: 71.739 MLUPS

@@ -1,0 +1,42 @@
+
+===== BASELINE =====
+Max |dM|: 9.895302355289e-10
+Sum |dM|: 4.100965849069e-08
+Max |dPx|: 1.629814505577e-09
+Sum |dPx|: 8.427814468351e-07
+Max |dPy|: 2.910383045673e-11
+Sum |dPy|: 6.761938564637e-09
+Maximum second moment perturbation: 0.000000000000e+00
+unchanged: 2816/2816 (100.0000%)
+x_improved: 0/2816 (0.0000%)
+x_worsened: 0/2816 (0.0000%)
+x_exact: 531/2816 (18.8565%)
+all_exact: 223/2816 (7.9190%)
+
+===== AXIAL =====
+Max |dM|: 5.820766091347e-11
+Sum |dM|: 3.079111303525e-08
+Max |dPx|: 1.629814505577e-09
+Sum |dPx|: 8.427814467454e-07
+Max |dPy|: 2.910383045673e-11
+Sum |dPy|: 6.745977998435e-09
+Maximum second moment perturbation: 4.547473508865e-13
+unchanged: 2596/2816 (92.1875%)
+x_improved: 8/2816 (0.2841%)
+x_worsened: 0/2816 (0.0000%)
+x_exact: 534/2816 (18.9631%)
+all_exact: 248/2816 (8.8068%)
+
+===== DIAGONAL =====
+Max |dM|: 5.238689482212e-10
+Sum |dM|: 1.312683307769e-07
+Max |dPx|: 6.984919309616e-10
+Sum |dPx|: 3.552049751934e-07
+Max |dPy|: 4.656612873077e-10
+Sum |dPy|: 9.305606063492e-08
+Maximum second moment perturbation: 4.656612873077e-10
+unchanged: 1374/2816 (48.7926%)
+x_improved: 1402/2816 (49.7869%)
+x_worsened: 0/2816 (0.0000%)
+x_exact: 874/2816 (31.0369%)
+all_exact: 311/2816 (11.0440%)

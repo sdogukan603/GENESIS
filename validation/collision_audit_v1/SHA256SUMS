@@ -1,0 +1,4 @@
+1c7ac1771c6273319177be67c922c435f3d51951f7bf55f215ab97f5431e5c67  ./adaptive_summary.txt
+592fbc5827790137921053a8fd1b907f8ef34e925519c1d54e45f8b855083ed2  ./local_residual.csv
+0963219cad00ed36d2cf148a19c121b5bbd815b75f901a12963d3193a5b2faef  ./population_snapshots.csv
+eca52c9437d1a672f99f47b569d0efa31ea3b5c102766ede1cacf1b6bb0250bd  ./quantization_summary.txt

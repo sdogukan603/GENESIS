@@ -1,0 +1,252 @@
+
+======================================================================
+CASE: baseline
+Tau: 0.52304
+Initial amplitude: 0.02
+Analytical viscosity: 0.00767999796153
+
+--- zero_centered_fp64_compute ---
+Measured viscosity : 0.00768615482831
+Viscosity error (%) : 0.0801675574
+Maximum L2         : 0.000801571608
+Minimum population : 0.0261444443863
+Maximum |dM|       : 0.000175001754542
+Maximum |dPx|      : 0
+Maximum |dPy|      : 0
+Final signed dM    : +9.21301834751e-05
+Final signed dPx   : +0
+Final signed dPy   : +0
+Max transverse uy  : 2.17005435629e-09
+Analytical criteria: PASS
+Conservation target: FAIL
+
+--- zero_centered_conservative_fp32 ---
+Measured viscosity : 0.00768615325421
+Viscosity error (%) : 0.0801470614
+Maximum L2         : 0.000801545488
+Minimum population : 0.0261444443863
+Maximum |dM|       : 9.60151082836e-05
+Maximum |dPx|      : 0.000227914988727
+Maximum |dPy|      : 2.35879747379e-06
+Final signed dM    : +7.9992110841e-05
+Final signed dPx   : +9.96705360876e-05
+Final signed dPy   : +2.35879747379e-06
+Max transverse uy  : 3.52883943941e-09
+Analytical criteria: PASS
+Conservation target: FAIL
+
+======================================================================
+CASE: reversed
+Tau: 0.52304
+Initial amplitude: -0.02
+Analytical viscosity: 0.00767999796153
+
+--- zero_centered_fp64_compute ---
+Measured viscosity : 0.00768615482831
+Viscosity error (%) : 0.0801675574
+Maximum L2         : 0.000801571608
+Minimum population : 0.0261444443863
+Maximum |dM|       : 0.000175001754542
+Maximum |dPx|      : 0
+Maximum |dPy|      : 0
+Final signed dM    : +9.21301834751e-05
+Final signed dPx   : +0
+Final signed dPy   : +0
+Max transverse uy  : 2.17005435629e-09
+Analytical criteria: PASS
+Conservation target: FAIL
+
+--- zero_centered_conservative_fp32 ---
+Measured viscosity : 0.00768615325421
+Viscosity error (%) : 0.0801470614
+Maximum L2         : 0.000801545488
+Minimum population : 0.0261444443863
+Maximum |dM|       : 9.60144097917e-05
+Maximum |dPx|      : 0.000227914994639
+Maximum |dPy|      : 2.35879747379e-06
+Final signed dM    : +7.99908157205e-05
+Final signed dPx   : +9.96705351781e-05
+Final signed dPy   : +2.35879747379e-06
+Max transverse uy  : 3.52883943941e-09
+Analytical criteria: PASS
+Conservation target: FAIL
+
+======================================================================
+CASE: high_amplitude
+Tau: 0.52304
+Initial amplitude: 0.05
+Analytical viscosity: 0.00767999796153
+
+--- zero_centered_fp64_compute ---
+Measured viscosity : 0.00768615500794
+Viscosity error (%) : 0.0801698963
+Maximum L2         : 0.000801471124
+Minimum population : 0.0238194444941
+Maximum |dM|       : 0.000367260552594
+Maximum |dPx|      : 0
+Maximum |dPy|      : 0
+Final signed dM    : +0.000278957173578
+Final signed dPx   : +0
+Final signed dPy   : +0
+Max transverse uy  : 7.87258613064e-09
+Analytical criteria: PASS
+Conservation target: FAIL
+
+--- zero_centered_conservative_fp32 ---
+Measured viscosity : 0.00768615565897
+Viscosity error (%) : 0.0801783733
+Maximum L2         : 0.000801556152
+Minimum population : 0.0238194444941
+Maximum |dM|       : 0.000180109389476
+Maximum |dPx|      : 0.000205624234923
+Maximum |dPy|      : 9.07435969566e-06
+Final signed dM    : +0.000155470042955
+Final signed dPx   : +0.000139493232098
+Final signed dPy   : +6.8374656621e-06
+Max transverse uy  : 7.68341126115e-09
+Analytical criteria: PASS
+Conservation target: FAIL
+
+======================================================================
+CASE: medium_tau
+Tau: 0.55
+Initial amplitude: 0.02
+Analytical viscosity: 0.0166666732232
+
+--- zero_centered_fp64_compute ---
+Measured viscosity : 0.0166799360994
+Viscosity error (%) : 0.0795772262
+Maximum L2         : 0.000793319842
+Minimum population : 0.0261444443863
+Maximum |dM|       : 9.36632714001e-05
+Maximum |dPx|      : 0
+Maximum |dPy|      : 0
+Final signed dM    : -7.3892333603e-05
+Final signed dPx   : +0
+Final signed dPy   : +0
+Max transverse uy  : 1.87719706598e-09
+Analytical criteria: PASS
+Conservation target: PASS
+
+--- zero_centered_conservative_fp32 ---
+Measured viscosity : 0.0166799305
+Viscosity error (%) : 0.0795436296
+Maximum L2         : 0.000793232218
+Minimum population : 0.0261444443863
+Maximum |dM|       : 2.27799755521e-05
+Maximum |dPx|      : 0.000113887172176
+Maximum |dPy|      : 1.35317100103e-06
+Final signed dM    : -5.22546906723e-06
+Final signed dPx   : +5.31278296876e-05
+Final signed dPy   : +1.22374217426e-06
+Max transverse uy  : 1.84081728004e-09
+Analytical criteria: PASS
+Conservation target: FAIL
+
+======================================================================
+CASE: low_tau
+Tau: 0.51
+Initial amplitude: 0.02
+Analytical viscosity: 0.00333333313068
+
+--- zero_centered_fp64_compute ---
+Measured viscosity : 0.00333600939852
+Viscosity error (%) : 0.0802880403
+Maximum L2         : 0.000803365592
+Minimum population : 0.0261444443863
+Maximum |dM|       : 0.000236642954405
+Maximum |dPx|      : 0
+Maximum |dPy|      : 0
+Final signed dM    : +6.13657903159e-05
+Final signed dPx   : +0
+Final signed dPy   : +0
+Max transverse uy  : 3.84898155026e-09
+Analytical criteria: PASS
+Conservation target: FAIL
+
+--- zero_centered_conservative_fp32 ---
+Measured viscosity : 0.00333600983034
+Viscosity error (%) : 0.0803009949
+Maximum L2         : 0.000803409873
+Minimum population : 0.0261444443863
+Maximum |dM|       : 4.69079532195e-05
+Maximum |dPx|      : 0.000140343006819
+Maximum |dPy|      : 2.36944833887e-06
+Final signed dM    : -1.85097305803e-05
+Final signed dPx   : +8.41344140099e-05
+Final signed dPy   : +1.37977576742e-06
+Max transverse uy  : 5.58429747675e-09
+Analytical criteria: PASS
+Conservation target: FAIL
+
+======================================================================
+CASE: high_tau
+Tau: 0.6
+Initial amplitude: 0.02
+Analytical viscosity: 0.0333333381017
+
+--- zero_centered_fp64_compute ---
+Measured viscosity : 0.033359046169
+Viscosity error (%) : 0.0771241908
+Maximum L2         : 0.000762578946
+Minimum population : 0.0261444443863
+Maximum |dM|       : 0.000163756514667
+Maximum |dPx|      : 0
+Maximum |dPy|      : 0
+Final signed dM    : +0.000144511301187
+Final signed dPx   : +0
+Final signed dPy   : +0
+Max transverse uy  : 5.6365934051e-10
+Analytical criteria: PASS
+Conservation target: FAIL
+
+--- zero_centered_conservative_fp32 ---
+Measured viscosity : 0.0333590497572
+Viscosity error (%) : 0.0771349553
+Maximum L2         : 0.000762506162
+Minimum population : 0.0261444443863
+Maximum |dM|       : 4.26516635343e-06
+Maximum |dPx|      : 2.58700905462e-05
+Maximum |dPy|      : 1.04567379822e-06
+Final signed dM    : +1.55130692292e-06
+Final signed dPx   : -2.3284261168e-06
+Final signed dPy   : -5.72305304286e-07
+Max transverse uy  : 1.57160684469e-09
+Analytical criteria: PASS
+Conservation target: PASS
+
+===== SIGN REVERSAL ANALYSIS =====
+
+--- zero_centered_conservative_fp32 ---
+Amplitude symmetry residual: 4.3541559247e-15
+Momentum symmetry residual : 0.000455829983366
+Positive final dPx: +9.96705360876e-05
+Negative final dPx: +9.96705351781e-05
+
+--- zero_centered_fp64_compute ---
+Amplitude symmetry residual: 0
+Momentum symmetry residual : 0
+Positive final dPx: +0
+Negative final dPx: +0
+
+===== HISTORICAL BASELINE REGRESSION =====
+
+--- zero_centered_conservative_fp32 ---
+Maximum difference amplitude: 0
+Maximum difference analytic: 0
+Maximum difference normalized_l2: 0
+Maximum difference min_population: 0
+Maximum difference mass_delta: 0
+Maximum difference momentum_x_delta: 0
+Maximum difference momentum_y_delta: 0
+Maximum difference max_abs_uy: 0
+
+--- zero_centered_fp64_compute ---
+Maximum difference amplitude: 0
+Maximum difference analytic: 0
+Maximum difference normalized_l2: 0
+Maximum difference min_population: 0
+Maximum difference mass_delta: 0
+Maximum difference momentum_x_delta: 0
+Maximum difference momentum_y_delta: 0
+Maximum difference max_abs_uy: 0

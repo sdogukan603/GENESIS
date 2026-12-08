@@ -1,0 +1,61 @@
+
+===== BASELINE =====
+Max |dM|: 9.895302355289e-10
+Sum |dM|: 4.100965849069e-08
+Max |dPx|: 1.629814505577e-09
+Sum |dPx|: 8.427814468351e-07
+Max |dPy|: 2.910383045673e-11
+Sum |dPy|: 6.761938564637e-09
+Maximum second moment perturbation: 0.000000000000e+00
+All residuals zero: 223
+
+===== ADAPTIVE =====
+Max |dM|: 5.820766091347e-11
+Sum |dM|: 3.078453515975e-08
+Max |dPx|: 4.656612873077e-10
+Sum |dPx|: 3.064997147562e-07
+Max |dPy|: 2.910383045673e-11
+Sum |dPy|: 6.752506109819e-09
+Maximum second moment perturbation: 1.862645149231e-09
+All residuals zero: 530
+
+===== IMPROVEMENT =====
+M absolute residual reduction: 24.933452%
+Px absolute residual reduction: 63.632361%
+Py absolute residual reduction: 0.139493%
+
+===== CELL STATISTICS =====
+M_improved: 105/2816 (3.7287%)
+Px_improved: 1455/2816 (51.6690%)
+Py_improved: 74/2816 (2.6278%)
+all_exact: 530/2816 (18.8210%)
+cells: 2816/2816 (100.0000%)
+changed: 1487/2816 (52.8054%)
+x_exact: 1130/2816 (40.1278%)
+
+===== SELECTED CORRECTIONS =====
+x_pair_5_6_0: 1022
+x_pair_5_6_1: 264
+x_pair_8_7_0: 127
+y_pair_2_4_0: 77
+x_pair_5_6_2: 26
+mass_only: 24
+x_pair_1_3_0: 11
+x_pair_8_7_1: 6
+balanced_diagonal: 3
+
+===== SAMPLED SIGNED X RESIDUAL =====
+Step     0: baseline=+7.655006494e-18 adaptive=-1.877197057e-09
+Step     1: baseline=+3.469446952e-18 adaptive=-1.862645146e-09
+Step     2: baseline=+0.000000000e+00 adaptive=+0.000000000e+00
+Step    10: baseline=+0.000000000e+00 adaptive=-2.328306437e-09
+Step   100: baseline=+0.000000000e+00 adaptive=+3.259629011e-09
+Step   500: baseline=+1.794251147e-08 adaptive=-2.139131508e-09
+Step  1000: baseline=-6.984919252e-09 adaptive=-3.201420912e-10
+Step  2000: baseline=-1.119042278e-08 adaptive=+1.178705151e-09
+Step  4000: baseline=-8.018105291e-09 adaptive=-8.003553514e-10
+Step  8000: baseline=+2.539309214e-09 adaptive=-1.797161531e-09
+Step 11999: baseline=+5.806214121e-09 adaptive=+1.746229272e-10
+
+Local non-degradation invariant: PASS
+Sampled population positivity: PASS
