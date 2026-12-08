@@ -1,0 +1,28 @@
+Date: 2026-12-08
+Source commit: eb86a80
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+Architecture: SM 89
+Collision: Legacy BGK FP32
+Geometry: NACA 0012
+Grid: 512 x 256
+Chord: 64
+Reynolds: 1000
+Velocity: 0.06
+Angle of attack: 0
+Tau: 0.51152
+Steps: 4000
+Solid cells: 328
+Sample interval: 100
+Field interval: 2000
+Thermal interval: 100
+Checkpoint interval: 1000
+Elapsed: 2.53656 seconds
+End-to-end MLUPS: 206.693
+CTest: 8/8 PASS
+
+Purpose: Pre-integration regression reference.
+Physical convergence is not established.
+
+CSV files are archived in this directory.
+VTK and checkpoint files remain in local output storage.
+Their hashes are preserved in source_SHA256SUMS.txt.
