@@ -404,3 +404,45 @@ Büyük simülasyon çıktıları Git dışında tutulur.
 
 Burada özetlenen kanıtlar mühendislik kullanımına
 uygunluk veya üretime hazır olma sertifikası değildir.
+
+## 16. Analitik Shear-Wave Decay Doğrulaması
+
+Tarih: 2026-12-08.
+
+Periyodik 256 x 256 grid üzerinde 12000 iterasyon,
+0.02 başlangıç hız genliği, 4 dalga sayısı ve
+yaklaşık 0.52304 relaxation time kullanıldı.
+
+Analitik viskozite: 0.00768.
+
+| Metrik | FP64 compute | Conservative FP32 |
+|---|---:|---:|
+| Ölçülen viskozite | 0.00768615482831 | 0.00768615325421 |
+| Viskozite hatası (%) | 0.0801409936 | 0.0801204976 |
+| Maksimum normalize L2 | 0.000801571608 | 0.000801545488 |
+| Minimum fiziksel popülasyon | 0.0261444443863 | 0.0261444443863 |
+| Maksimum kütle sapması | 0.000175001754542 | 0.0000960151082836 |
+| Maksimum X momentum sapması | 0 | 0.000227914988727 |
+| Maksimum Y momentum sapması | 0 | 0.00000235879747379 |
+
+Her iki operatör viskozite, alan hatası ve örneklenen
+popülasyon pozitifliği ön kabul kriterlerini karşıladı.
+
+Viskozite regresyonunda ilk 1000 iterasyondan önceki
+örnekler kullanılmadı.
+
+Conservative FP32 X momentum sapması önceki periyodik
+deneyin 1e-4 korunum eşiğini aştı.
+
+FP64 referansının kütle sapması da bu eşiği aştı.
+Bu eşik mevcut deneyin önceden belirlenen kabul
+kriterlerinden biri değildi.
+
+Durum: analitik doğrulama başarılı.
+Genel korunum sağlamlığı henüz kanıtlanmadı.
+
+Her iki model FP32 popülasyon depolaması kullanır.
+Pozitiflik ve korunum ölçümleri 500 iterasyon
+aralıklarla gerçekleştirildi.
+
+Ham veri: validation/shear_wave_baseline.csv.

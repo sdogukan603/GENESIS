@@ -401,3 +401,48 @@ from version control.
 
 The evidence summarized here is not a certification
 of engineering suitability or production readiness.
+
+## 16. Analytical Shear-Wave Decay Verification
+
+Date: 2026-12-08.
+
+The experiment used a periodic 256 x 256 grid,
+12000 iterations, an initial velocity amplitude
+of 0.02, wave mode 4, and relaxation time
+approximately 0.52304.
+
+Analytical viscosity: 0.00768.
+
+| Metric | FP64 compute | Conservative FP32 |
+|---|---:|---:|
+| Measured viscosity | 0.00768615482831 | 0.00768615325421 |
+| Viscosity error (%) | 0.0801409936 | 0.0801204976 |
+| Maximum normalized L2 | 0.000801571608 | 0.000801545488 |
+| Minimum physical population | 0.0261444443863 | 0.0261444443863 |
+| Maximum mass drift | 0.000175001754542 | 0.0000960151082836 |
+| Maximum X momentum drift | 0 | 0.000227914988727 |
+| Maximum Y momentum drift | 0 | 0.00000235879747379 |
+
+Both operators passed the preliminary viscosity,
+field error, and sampled population positivity
+acceptance criteria.
+
+Samples before iteration 1000 were excluded
+from the viscosity regression.
+
+Conservative FP32 X momentum drift exceeded
+the previous periodic experiment's conservation
+threshold of 1e-4.
+
+The FP64 reference mass drift also exceeded
+that threshold. This threshold was not a
+predefined acceptance criterion for this experiment.
+
+Status: analytical verification passed.
+General conservation robustness remains unproven.
+
+Both models use FP32 population storage.
+Positivity and conservation diagnostics were
+sampled every 500 iterations.
+
+Raw data: validation/shear_wave_baseline.csv.

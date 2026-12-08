@@ -10,6 +10,9 @@
 #include <filesystem>
 #include <chrono>
 #include <stdexcept>
+#include <algorithm>
+#include <limits>
+#include <string>
 
 using namespace genesis;
 
@@ -414,9 +417,269 @@ void run(const char* name, std::ofstream& csv)
               << '\n';
 }
 
-int main()
+
+constexpr double SHEAR_PI = 3.14159265358979323846;
+constexpr double SHEAR_A = 0.02;
+constexpr int SHEAR_MODE = 4;
+constexpr int SHEAR_STEPS = 12000;
+constexpr int SHEAR_SAMPLE = 500;
+
+__global__ void initialize_shear(float* state)
+{
+    const int id =
+        blockIdx.x * blockDim.x + threadIdx.x;
+
+    if (id >= N) return;
+
+    const int y = id / NX;
+
+    const double ux = SHEAR_A * sin(
+        2.0 * SHEAR_PI * SHEAR_MODE * y / NY
+    );
+
+    for (int q = 0; q < Q; ++q) {
+        const double cu = CX[q] * ux;
+
+        state[q * N + id] =
+            static_cast<float>(
+                W64[q] * (
+                    3.0 * cu +
+                    4.5 * cu * cu -
+                    1.5 * ux * ux
+                )
+            );
+    }
+}
+
+template<int MODE>
+void run_shear(const char* name, std::ofstream& csv)
+{
+    DeviceBuffer<float> a(N * Q);
+    DeviceBuffer<float> b(N * Q);
+
+    std::vector<float> host(N * Q);
+
+    initialize_shear<<<GRID, BLOCK>>>(a.data());
+
+    GENESIS_CUDA_CHECK(cudaGetLastError());
+    GENESIS_CUDA_CHECK(cudaDeviceSynchronize());
+
+    float* current = a.data();
+    float* next = b.data();
+
+    constexpr int cx[Q] = {
+        0, 1, 0, -1, 0, 1, -1, -1, 1
+    };
+
+    constexpr int cy[Q] = {
+        0, 0, 1, 0, -1, 1, 1, -1, -1
+    };
+
+    constexpr double w[Q] = {
+        4.0/9.0,
+        1.0/9.0, 1.0/9.0,
+        1.0/9.0, 1.0/9.0,
+        1.0/36.0, 1.0/36.0,
+        1.0/36.0, 1.0/36.0
+    };
+
+    const double k =
+        2.0 * SHEAR_PI * SHEAR_MODE / NY;
+
+    const double nu =
+        (1.0 / static_cast<double>(OMEGA)
+         - 0.5) / 3.0;
+
+    double initial_mass = 0.0;
+    double initial_px = 0.0;
+    double initial_py = 0.0;
+
+    std::cout << "\n===== " << name
+              << " =====\n";
+
+    for (int step = 0; step <= SHEAR_STEPS; ++step) {
+        if (step > 0) {
+            advance<MODE><<<GRID, BLOCK>>>(
+                current, next
+            );
+
+            GENESIS_CUDA_CHECK(cudaGetLastError());
+
+            std::swap(current, next);
+        }
+
+        if (step % SHEAR_SAMPLE != 0)
+            continue;
+
+        GENESIS_CUDA_CHECK(cudaMemcpy(
+            host.data(),
+            current,
+            host.size() * sizeof(float),
+            cudaMemcpyDeviceToHost
+        ));
+
+        const double expected =
+            SHEAR_A * std::exp(-nu * k * k * step);
+
+        double projection = 0.0;
+        double squared_error = 0.0;
+
+        double mass = 0.0;
+        double px = 0.0;
+        double py = 0.0;
+
+        double max_uy = 0.0;
+
+        double min_population =
+            std::numeric_limits<double>::infinity();
+
+        for (int id = 0; id < N; ++id) {
+            double rho = 1.0;
+            double mx = 0.0;
+            double my = 0.0;
+
+            for (int q = 0; q < Q; ++q) {
+                const double g = host[q * N + id];
+
+                if (!std::isfinite(g))
+                    throw std::runtime_error(
+                        "Non-finite population"
+                    );
+
+                const double physical = g + w[q];
+
+                min_population = std::min(
+                    min_population, physical
+                );
+
+                rho += g;
+                mx += g * cx[q];
+                my += g * cy[q];
+            }
+
+            if (!std::isfinite(rho) || rho <= 0.0)
+                throw std::runtime_error(
+                    "Invalid density"
+                );
+
+            const double ux = mx / rho;
+            const double uy = my / rho;
+
+            const double wave =
+                std::sin(k * (id / NX));
+
+            const double error =
+                ux - expected * wave;
+
+            projection += ux * wave;
+            squared_error += error * error + uy * uy;
+
+            mass += rho;
+            px += mx;
+            py += my;
+
+            max_uy = std::max(max_uy, std::abs(uy));
+        }
+
+        if (step == 0) {
+            initial_mass = mass;
+            initial_px = px;
+            initial_py = py;
+        }
+
+        const double amplitude =
+            2.0 * projection / N;
+
+        const double normalized_l2 =
+            std::sqrt(
+                squared_error /
+                (N * SHEAR_A * SHEAR_A / 2.0)
+            );
+
+        csv << name << ','
+            << step << ','
+            << amplitude << ','
+            << expected << ','
+            << normalized_l2 << ','
+            << min_population << ','
+            << mass - initial_mass << ','
+            << px - initial_px << ','
+            << py - initial_py << ','
+            << max_uy << '\n';
+
+        csv.flush();
+
+        if (!csv)
+            throw std::runtime_error(
+                "Shear CSV write failed"
+            );
+
+        std::cout
+            << "Step: " << step
+            << " | A: " << amplitude
+            << " | Exact: " << expected
+            << " | L2: " << normalized_l2
+            << " | Min f: " << min_population
+            << '\n';
+
+        if (min_population <= 0.0)
+            throw std::runtime_error(
+                "Non-positive physical population"
+            );
+
+        thermal_guard();
+    }
+}
+
+void shear_wave_experiment()
+{
+    std::filesystem::create_directories(
+        "output/shear_wave"
+    );
+
+    std::ofstream csv(
+        "output/shear_wave/decay.csv"
+    );
+
+    if (!csv)
+        throw std::runtime_error(
+            "Cannot open shear-wave output"
+        );
+
+    csv << std::setprecision(17);
+
+    csv << "model,step,amplitude,analytic,"
+        << "normalized_l2,min_population,"
+        << "mass_delta,momentum_x_delta,"
+        << "momentum_y_delta,max_abs_uy\n";
+
+    std::cout << std::setprecision(12);
+
+    thermal_guard();
+
+    run_shear<4>(
+        "zero_centered_fp64_compute", csv
+    );
+
+    run_shear<5>(
+        "zero_centered_conservative_fp32", csv
+    );
+}
+
+int main(int argc, char** argv)
 {
     try {
+        if (argc == 2 &&
+            std::string(argv[1]) == "--shear-wave") {
+            shear_wave_experiment();
+            return 0;
+        }
+
+        if (argc != 1)
+            throw std::invalid_argument(
+                "Unknown precision lab argument"
+            );
+
         std::filesystem::create_directories(
             "output/precision_lab"
         );
