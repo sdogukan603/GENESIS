@@ -33,16 +33,15 @@ __device__ __constant__ int OPP[Q] = {
     0, 3, 4, 1, 2, 7, 8, 5, 6
 };
 
-__device__ __constant__ float W[Q] = {
-    4.0f / 9.0f,
-    1.0f / 9.0f,
-    1.0f / 9.0f,
-    1.0f / 9.0f,
-    1.0f / 9.0f,
-    1.0f / 36.0f,
-    1.0f / 36.0f,
-    1.0f / 36.0f,
-    1.0f / 36.0f
+// Lattice weights kept as integer numerator / denominator.
+// FP32 4/9, 1/9 and 1/36 all round up by the same relative 2^-27,
+// which scales every equilibrium and adds mass and momentum each step.
+__device__ __constant__ float W_NUM[Q] = {
+    4.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f
+};
+
+__device__ __constant__ float W_DEN[Q] = {
+    9.0f, 9.0f, 9.0f, 9.0f, 9.0f, 36.0f, 36.0f, 36.0f, 36.0f
 };
 
 struct Macro {
@@ -57,11 +56,11 @@ __device__ float equilibrium(
     const float cu = CX[q] * ux + CY[q] * uy;
     const float uu = ux * ux + uy * uy;
 
-    return W[q] * rho * (
+    return (W_NUM[q] * rho * (
         1.0f + 3.0f * cu
         + 4.5f * cu * cu
         - 1.5f * uu
-    );
+    )) / W_DEN[q];
 }
 
 
