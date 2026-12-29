@@ -139,7 +139,7 @@ output/        Yerel simülasyon çıktıları
 
 - İki boyutlu, düşük Mach sayılı, zayıf sıkıştırılabilir D2Q9 BGK formülasyonu.
 - Eğrisel katı sınırların basamaklı temsili ve basitleştirilmiş giriş/çıkış koşulları.
-- Ana çözücüde giderilmemiş sistematik collision sapması ve eksik kümülatif kütle akısı muhasebesi.
+- Ana çözücüde azaltılmış ancak giderilmemiş collision sapması ve eksik kümülatif kütle akısı muhasebesi.
 - Kanıtlanmamış asimptotik grid yakınsaması ve bağımsız fiziksel doğrulama eksikliği.
 - Üç boyutlu türbülans modeli ve CFD ile bütünleşik tasarım optimizasyonu bulunmamaktadır.
 - Platformlar arası deterministik hesaplama garantisi yoktur.

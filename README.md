@@ -219,7 +219,7 @@ It does not currently evaluate candidates using the CFD solver.
 - Weakly compressible, low-Mach formulation.
 - Staircase representation of curved solid boundaries.
 - Simplified inlet and outlet boundary conditions.
-- Unresolved systematic collision bias in the primary solver.
+- Residual collision bias in the primary solver (reduced, not eliminated).
 - Incomplete cumulative mass-flux accounting.
 - No established asymptotic grid convergence.
 - No independently validated industrial aerodynamic predictions.
