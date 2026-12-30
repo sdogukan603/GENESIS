@@ -219,6 +219,30 @@ set_tests_properties(
         LABELS "cuda;integration;regression"
 )
 
+add_executable(shear_wave_test
+    tests/shear_wave_test.cu
+)
+
+target_include_directories(
+    shear_wave_test PRIVATE include
+)
+
+target_link_libraries(
+    shear_wave_test PRIVATE CUDA::cudart
+)
+
+add_test(
+    NAME shear_wave_test
+    COMMAND shear_wave_test
+)
+
+set_tests_properties(
+    shear_wave_test
+    PROPERTIES
+        TIMEOUT 120
+        LABELS "cuda;physics;regression"
+)
+
 add_executable(genesis_precision_lab
     experiments/lbm_precision.cu
 )
