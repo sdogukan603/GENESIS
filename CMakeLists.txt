@@ -203,6 +203,22 @@ set_tests_properties(
         LABELS "cuda;integration;regression"
 )
 
+add_test(
+    NAME cfd_mass_conservation
+    COMMAND
+        ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/mass_conservation_test.py
+        $<TARGET_FILE:genesis_cfd>
+)
+
+set_tests_properties(
+    cfd_mass_conservation
+    PROPERTIES
+        TIMEOUT 120
+        RUN_SERIAL TRUE
+        LABELS "cuda;integration;regression"
+)
+
 add_executable(genesis_precision_lab
     experiments/lbm_precision.cu
 )
