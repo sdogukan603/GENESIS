@@ -5,9 +5,16 @@
 // ghost columns that are refilled from it before every step. Its amplitude
 // must decay as exp(-nu k^2 t), nu = (tau - 1/2) / 3.
 
-#define main genesis_cfd_main
-#include "../src/physics/runtime_solver.cu"
-#undef main
+#include "genesis/device_buffer.hpp"
+#include "genesis/lbm_d2q9.cuh"
+
+#include <cmath>
+#include <iostream>
+#include <utility>
+#include <vector>
+
+using namespace genesis;
+using namespace genesis::lbm;
 
 namespace {
 
