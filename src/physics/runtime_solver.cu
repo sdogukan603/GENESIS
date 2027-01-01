@@ -145,6 +145,36 @@ std::vector<unsigned char> build_geometry(
 }
 
 
+// Builds a circular solid obstacle for the D2Q9 flow domain.
+// Uses cfg.chord as the cylinder diameter and reference length.
+std::vector<unsigned char> build_cylinder(
+    const DeviceConfig& cfg)
+{
+    // 0 = fluid, 1 = solid.
+    std::vector<unsigned char> solid(cfg.cells, 0);
+
+    // One quarter of the domain length, vertical center.
+    const double cx = cfg.nx / 4.0;
+    const double cy = cfg.ny / 2.0;
+
+    const double radius = cfg.chord / 2.0;
+    const double radius_sq = radius * radius;
+
+    for (int y = 0; y < cfg.ny; ++y) {
+        for (int x = 0; x < cfg.nx; ++x) {
+            const double dx = x - cx;
+            const double dy = y - cy;
+
+            // Cells inside or on the circle are solid.
+            if (dx * dx + dy * dy <= radius_sq) {
+                solid[y * cfg.nx + x] = 1;
+            }
+        }
+    }
+
+    return solid;
+}
+
 __global__ void extract_macroscopic(
     const float* f,
     const unsigned char* solid,
@@ -375,9 +405,14 @@ int main(int argc, char** argv)
         std::vector<Macro> host_field(cfg.cells);
         std::vector<unsigned char> host_solid(cfg.cells);
 
-        host_solid = build_geometry(
-            cfg, config.angle_of_attack
-        );
+        // Construct the selected obstacle geometry.
+        if (config.shape == "cylinder") {
+            host_solid = build_cylinder(cfg);
+        } else {
+            host_solid = build_geometry(
+                cfg, config.angle_of_attack
+            );
+        }
 
         GENESIS_CUDA_CHECK(cudaMemcpy(
             solid.data(),
@@ -415,7 +450,11 @@ int main(int argc, char** argv)
         solid.download(host_solid.data(), cfg.cells);
 
         std::cout << "===== GENESIS CFD ENGINE =====\n";
-        std::cout << "Airfoil: NACA 0012\n";
+        if (config.shape == "cylinder") {
+            std::cout << "Shape: Cylinder\n";
+        } else {
+            std::cout << "Airfoil: NACA 0012\n";
+        }
         std::cout << "AoA: "
                   << config.angle_of_attack << " deg\n";
         std::cout << "Chord: " << cfg.chord << '\n';

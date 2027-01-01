@@ -17,6 +17,9 @@ struct SimulationConfig {
     float velocity = 0.06f;
     float angle_of_attack = 0.0f;
 
+    // Geometry type used to construct the solid obstacle.
+    std::string shape = "airfoil";
+
     int steps = 100000;
     int sample_interval = 100;
     int field_interval = 10000;
@@ -68,6 +71,17 @@ struct SimulationConfig {
 
     void validate() const
     {
+        // Reject unsupported obstacle geometries.
+        if (shape != "airfoil" && shape != "cylinder")
+            throw std::invalid_argument(
+                "Invalid shape: " + shape
+            );
+
+        if (shape == "cylinder" && angle_of_attack != 0.0f)
+            throw std::invalid_argument(
+                "Cylinder does not support angle of attack"
+            );
+
         if (nx < 64 || ny < 64)
             throw std::invalid_argument(
                 "Grid dimensions must be >= 64"

@@ -42,7 +42,8 @@ inline void print_help()
         "Options:\n"
         "  --nx                Grid width\n"
         "  --ny                Grid height\n"
-        "  --chord             Airfoil chord\n"
+        "  --chord             Airfoil chord or cylinder diameter\n"
+        "  --shape             Geometry (airfoil or cylinder)\n"
         "  --re                Reynolds number\n"
         "  --velocity          Lattice velocity\n"
         "  --aoa               Angle of attack (deg)\n"
@@ -79,6 +80,8 @@ inline SimulationConfig parse_cli(
             config.ny = parse_int(value);
         else if (key == "--chord")
             config.chord = parse_float(value);
+        else if (key == "--shape")
+            config.shape = value;
         else if (key == "--re")
             config.reynolds = parse_float(value);
         else if (key == "--velocity")
