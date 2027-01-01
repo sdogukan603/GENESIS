@@ -155,7 +155,7 @@ std::vector<unsigned char> build_cylinder(
 
     // One quarter of the domain length, vertical center.
     const double cx = cfg.nx / 4.0;
-    const double cy = cfg.ny / 2.0;
+    const double cy = cfg.ny / 2.0 + 0.3;
 
     const double radius = cfg.chord / 2.0;
     const double radius_sq = radius * radius;
